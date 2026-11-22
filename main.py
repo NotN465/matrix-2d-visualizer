@@ -1,0 +1,79 @@
+import numpy as np
+import sys
+from PyQt6.QtCore import QSize, Qt
+from PyQt6.QtWidgets import QApplication, QMainWindow, QWidget, QPushButton, QHBoxLayout, QVBoxLayout, QTabWidget, QLabel
+
+sys.path.insert(0, 'gui')
+
+from matrix import add_sub_matrices, multiply_matrices
+from calculator import CalculatorWidget
+from transformations import TransformationsWidget
+
+"""
+def matrix_input() -> np.ndarray:
+    rows: int = 0
+    columns: int = 0
+    try:
+        rows = int(input("Enter the number of rows for the matrix: ")) 
+        columns = int(input("Enter the number of columns for the matrix:")) 
+    except ValueError:
+        print("You must enter a positive whole number")
+    
+    matrix: np.ndarray = np.zeros([rows, columns])
+    for i in range(rows):
+        j: int = 0
+        while j < columns:
+            try:
+                matrix[i,j] = float(input(f"Enter the [{i},{j}] value: "))
+                j += 1
+            except ValueError:
+                print("You can't enter a value that is not a float")
+    return matrix
+
+
+while True:
+    matrix1: np.ndarray = matrix_input()
+    matrix2: np.ndarray = matrix_input()
+    print(matrix1, matrix2)
+
+    print(multiply_matrices(matrix1, matrix2))
+ 
+"""
+
+class MainWindow(QMainWindow):
+    def __init__(self):
+        super().__init__()
+        self.resize(500,500)
+
+        widget = QWidget()
+        tabs = QTabWidget()
+        
+        calculator_tab = CalculatorWidget()
+        transformations_tab = TransformationsWidget()
+
+        self.setWindowTitle("Krash Matrix")
+        
+        tabs.addTab(calculator_tab, "Calculator Tab")
+        tabs.addTab(transformations_tab, "Transformatinons Tab")
+
+        transformations_layout = QVBoxLayout(transformations_tab)
+        transformations_layout.addWidget(QLabel("Transformatinons tab"))
+    
+        graph_layout = QHBoxLayout()
+        graph_layout.addWidget(QLabel("Graph placeholder"))
+
+        self.mainLayout = QHBoxLayout()
+        self.mainLayout.addWidget(tabs)
+        self.mainLayout.addLayout(graph_layout)
+
+
+        widget.setLayout(self.mainLayout)
+
+        self.setCentralWidget(widget)
+    
+
+app = QApplication(sys.argv)
+window = MainWindow()
+window.show()
+
+app.exec()
