@@ -1,4 +1,5 @@
 import numpy as np
+import pyqtgraph as pg
 import sys
 from PyQt6.QtCore import QSize, Qt
 from PyQt6.QtWidgets import QApplication, QMainWindow, QWidget, QPushButton, QHBoxLayout, QVBoxLayout, QTabWidget, QLabel
@@ -43,13 +44,25 @@ while True:
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.resize(500,500)
+        self.resize(1100,700)
 
         widget = QWidget()
         tabs = QTabWidget()
+        self.polygons = dict()
         
-        calculator_tab = CalculatorWidget()
-        transformations_tab = TransformationsWidget()
+        self.plot = pg.PlotWidget()
+        self.plot.showGrid(x=True, y=True, alpha=0.3)
+        
+        self.plot.setLabel("bottom", "X")
+        self.plot.setLabel("left", "Y")
+
+        self.plot.setXRange(-10,10)
+        self.plot.setXRange(-10,10)
+
+        self.plot.setAspectLocked(True)
+
+        calculator_tab = CalculatorWidget(self.plot, self.polygons)
+        transformations_tab = TransformationsWidget(self.plot, self.polygons)
 
         self.setWindowTitle("Krash Matrix")
         
@@ -58,14 +71,11 @@ class MainWindow(QMainWindow):
 
         transformations_layout = QVBoxLayout(transformations_tab)
         transformations_layout.addWidget(QLabel("Transformatinons tab"))
-    
-        graph_layout = QHBoxLayout()
-        graph_layout.addWidget(QLabel("Graph placeholder"))
 
         self.mainLayout = QHBoxLayout()
         self.mainLayout.addWidget(tabs)
-        self.mainLayout.addLayout(graph_layout)
-
+        self.mainLayout.addWidget(self.plot)
+        
 
         widget.setLayout(self.mainLayout)
 
