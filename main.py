@@ -2,7 +2,7 @@ import numpy as np
 import pyqtgraph as pg
 import sys
 from PyQt6.QtCore import QSize, Qt
-from PyQt6.QtWidgets import QApplication, QMainWindow, QWidget, QPushButton, QHBoxLayout, QVBoxLayout, QTabWidget, QLabel
+from PyQt6.QtWidgets import QApplication, QComboBox, QMainWindow, QWidget, QPushButton, QHBoxLayout, QVBoxLayout, QTabWidget, QLabel
 
 sys.path.insert(0, 'gui')
 
@@ -60,17 +60,18 @@ class MainWindow(QMainWindow):
         self.plot.setXRange(-10,10)
 
         self.plot.setAspectLocked(True)
-
-        calculator_tab = CalculatorWidget(self.plot, self.polygons)
-        transformations_tab = TransformationsWidget(self.plot, self.polygons)
-
-        self.setWindowTitle("Krash Matrix")
         
-        tabs.addTab(calculator_tab, "Calculator Tab")
-        tabs.addTab(transformations_tab, "Transformatinons Tab")
+        first_matrix_menu = QComboBox()
+        second_matrix_menu = QComboBox()
+        third_matrix_menu = QComboBox()
 
-        transformations_layout = QVBoxLayout(transformations_tab)
-        transformations_layout.addWidget(QLabel("Transformatinons tab"))
+        calculator_tab = CalculatorWidget(self.plot, self.polygons, [first_matrix_menu, second_matrix_menu, third_matrix_menu])
+        transformations_tab = TransformationsWidget(self.plot, self.polygons, [first_matrix_menu, second_matrix_menu, third_matrix_menu])
+
+        self.setWindowTitle("2D objekti s matricama")
+        
+        tabs.addTab(calculator_tab, "Kalkulator")
+        tabs.addTab(transformations_tab, "Transformacije")
 
         self.mainLayout = QHBoxLayout()
         self.mainLayout.addWidget(tabs)
