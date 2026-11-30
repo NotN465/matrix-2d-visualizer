@@ -56,12 +56,18 @@ class CalculatorWidget(QWidget):
         xy_layout.addWidget(QLabel("X"))
         xy_layout.addWidget(QLabel("Y"))
         matrix_input_layout.addLayout(xy_layout)
+        polygon_matrix = np.array(polygon_plot.getData())
+
         for i in range(angle_count):
             dot_input_layout = QVBoxLayout() 
             dot_input_layout.addWidget(QLabel(f"T{i+1}"))
             x_input = QLineEdit()
-            y_input = QLineEdit()
-            
+            y_input = QLineEdit(str(polygon_matrix[1,i]))
+            x_input.setReadOnly(True)
+            y_input.setReadOnly(True)
+            x_input.setText(str(polygon_matrix[0,i]))
+            y_input.setText(str(polygon_matrix[1,i]))
+
             dot_input_layout.addWidget(x_input)
             dot_input_layout.addWidget(y_input)
 
@@ -95,7 +101,7 @@ class CalculatorWidget(QWidget):
         except Exception as exc:
             print(exc)
             err_dialog = QErrorMessage()
-            err_dialog.showMessage(exc)
+            err_dialog.showMessage(f"Something went wrong: {exc}")
             err_dialog.exec()
             return
         polygon_plot = self.add_polygon(result_matrix[0], result_matrix[1])
